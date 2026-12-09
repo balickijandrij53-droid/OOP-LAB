@@ -1,0 +1,70 @@
+erDiagram
+    CLIENT ||--o{ INSTRUMENT : owns
+    INSTRUMENT ||--o{ REPAIR_ORDER : has
+    REPAIR_ORDER ||--o{ WORK_RECORD : contains
+    TECHNICIAN ||--o{ WORK_RECORD : performs
+    REPAIR_ORDER ||--o{ REPAIR_PART_USAGE : uses
+    PART ||--o{ REPAIR_PART_USAGE : is_used_by
+
+    CLIENT {
+        string client_id PK
+        string full_name
+        string phone UK
+        string email
+        datetime created_at
+    }
+
+    INSTRUMENT {
+        string instrument_id PK
+        string owner_client_id FK
+        string category
+        string manufacturer
+        string model_name
+        string serial_number UK
+        string received_condition
+    }
+
+    REPAIR_ORDER {
+        string order_id PK
+        string instrument_id FK
+        string diagnosis
+        string status
+        decimal estimated_price
+        decimal final_price
+        datetime created_at
+        datetime handed_over_at
+    }
+
+    TECHNICIAN {
+        string technician_id PK
+        string full_name
+        string specialization
+        string phone
+        boolean is_active
+    }
+
+    WORK_RECORD {
+        string work_record_id PK
+        string order_id FK
+        string technician_id FK
+        string description
+        datetime started_at
+        datetime finished_at
+        decimal labor_cost
+    }
+
+    PART {
+        string part_id PK
+        string name
+        string sku UK
+        decimal unit_price
+        integer stock_quantity
+    }
+
+    REPAIR_PART_USAGE {
+        string usage_id PK
+        string order_id FK
+        string part_id FK
+        integer quantity
+        decimal unit_price_at_usage
+    }
